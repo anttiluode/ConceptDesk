@@ -1,0 +1,4 @@
+desk/*/
+__pycache__/
+*.gguf
+*.log
