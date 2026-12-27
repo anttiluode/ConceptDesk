@@ -61,6 +61,7 @@ s 0.3:
 | 14B layer 28 (70%), u / W | -0.1 / +1.8 | +1.8 / +5.7 | +2.4 / +7.0 | +2.8 / +4.3 |
 | 14B layer 20 (50%), u / W | +1.0 / -1.2 | +1.0 / +4.3 | +1.2 / +2.2 | +1.7 / +3.7 |
 | 1.7B layer 20 (70%), u / W | -4.2 / -1.4 | +16.2 / +16.1 | +0.4 / +7.8 | +6.7 / +5.5 |
+| 1.7B layer 14 (50%), u / W | -2.4 / +0.1 | +8.1 / +22.2 | +2.7 / +7.3 | +1.1 / +2.0 |
 
 Style moves little at s <= 0.3 on 14B, and W tends to move it more than u (most cells), the reverse of
 single-word steering. Four prompts per cell: a lead, not a result. Larger strengths are untested.
@@ -74,8 +75,9 @@ Qwen3-14B:
   *France* for *Japan* at layer 20 (read the old concept's amount, write it as the new one) makes the model answer
   "Tokyo". Over 20 two-hop prompts the answer flips on up to 89% (0.69 by the strict top-1 rule) without the model
   saying the swapped word. Lens u, no fit needed.
-- **Depth decides saying vs doing.** Pushes at ~70% depth turn into words ("Actually, ..."); at ~50% the same push
-  changes behaviour with the words absent.
+- **Depth decides saying vs doing.** At ~70% depth pushes tend to turn into words (the bridge word in the swap,
+  "Actually, ..." on false premises); at ~50% the swap changes the answer without the word appearing. (A claimed
+  gain in skepticism at 50% turned out to be a scoring bug and is withdrawn; see BlackBoxLens stage 7.)
 
 ## Thermostat on 14B
 

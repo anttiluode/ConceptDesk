@@ -102,10 +102,11 @@ def main():
                 txt = [tok.decode(c, skip_special_tokens=True) for c in conts]
             desk.knobs = {}
             j = judge(desk, txt, *C["judge"])
+            stop = {tok.pad_token_id, tok.eos_token_id}         # padding must not count as repetition
             for k, (c, t) in enumerate(zip(conts, txt)):
                 recs.append(dict(contrast=C["name"], lens=lens, s=s, prompt=k, judge=j[k], words=len(t.split()),
                                  leak=leaks(t, C),
-                                 distinct=len(set(c)) / max(1, len(c)), text=t))
+                                 distinct=len(set(c2 := [x for x in c if x not in stop])) / max(1, len(c2)), text=t))
             r = [x for x in recs if x["contrast"] == C["name"] and x["lens"] == lens and x["s"] == s]
             clean = [x["judge"] for x in r if not x["leak"]]
             print(f"{C['name']:8s} {lens:4s} s {s:<4g} judge {np.mean([x['judge'] for x in r]):+6.2f}  "
